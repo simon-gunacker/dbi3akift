@@ -87,11 +87,19 @@ def log_movement(conn, article_id, order_id, amount):
     conn.execute(sql, (article_id, order_id, -amount))
 
 def get_low_stock(conn):
-    # "unter Mindestbestand gefallen" -> <, nicht <=
     sql = "SELECT name, lagerbestand, mindestbestand FROM artikel WHERE lagerbestand < mindestbestand"
     cursor = conn.execute(sql)
     return cursor.fetchall()
 
+def get_critical_credit(conn):
+    sql = "SELECT name, aktueller_kredit, kreditlimit FROM kunde WHERE aktueller_kredit > 0.9 * kreditlimit"
+    cursor = conn.execute(sql)
+    return cursor.fetchall()
+
+def get_revenue_today(conn):
+    sql = "SELECT SUM(gesamtwert) AS g FROM bestellung WHERE date(datum) == date('now')"
+    cursor = conn.execute(sql)
+    return cursor.fetchone()["g"]
 
 #Storno Funktion
 
