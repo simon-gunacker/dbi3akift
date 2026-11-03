@@ -86,6 +86,12 @@ def log_movement(conn, article_id, order_id, amount):
 
     conn.execute(sql, (article_id, order_id, -amount))
 
+def get_low_stock(conn):
+    # "unter Mindestbestand gefallen" -> <, nicht <=
+    sql = "SELECT name, lagerbestand, mindestbestand FROM artikel WHERE lagerbestand < mindestbestand"
+    cursor = conn.execute(sql)
+    return cursor.fetchall()
+
 
 #Storno Funktion
 
@@ -161,6 +167,7 @@ def transaction(conn, customer, article_dict):
     print(conn.execute("SELECT id, lagerbestand FROM artikel").fetchall(), "\n")
     print(conn.execute("SELECT id, aktueller_kredit FROM kunde").fetchall(), "\n")
     print(conn.execute("SELECT * FROM lagerbewegung").fetchall(), "\n")
+
 
 
 
