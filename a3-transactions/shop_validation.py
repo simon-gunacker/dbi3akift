@@ -86,6 +86,8 @@ def log_movement(conn, article_id, order_id, amount):
 
     conn.execute(sql, (article_id, order_id, -amount))
 
+#Die 4 Abfragen
+
 def get_low_stock(conn):
     sql = "SELECT name, lagerbestand, mindestbestand FROM artikel WHERE lagerbestand < mindestbestand"
     cursor = conn.execute(sql)
@@ -100,6 +102,23 @@ def get_revenue_today(conn):
     sql = "SELECT SUM(gesamtwert) AS g FROM bestellung WHERE date(datum) == date('now')"
     cursor = conn.execute(sql)
     return cursor.fetchone()["g"]
+
+def get_check_consistency(conn):
+
+    start = {1: 100, 2: 50, 3: 1000, 4: 5000, 5: 30}
+
+    sql = """SELECT a.id, a.lagerbestand, COALESCE(SUM(l.menge), 0) AS summe
+             FROM artikel a LEFT JOIN lagerbewegung l ON l.artikel_id = a.id"""
+
+    cursor = conn.execute(sql).fetchall()
+
+    no_match = []
+    for row in cursor:
+        expected = start[row["id"]] + row["summe"]
+        if expected != row["lagerbestand"]:
+            no_match.append(row["id"], row["lagerbestand"], expected)
+
+    return no_match
 
 #Storno Funktion
 
@@ -181,10 +200,11 @@ def transaction(conn, customer, article_dict):
 
 
 
+
 @with_connect(":memory:")
 def test(conn):
     customer = "Elektronik Steiner"
-    article_dict = {"Arduino Uno" : 200, "Raspberry Pi 4" : 2, "LED 5mm rot" : 50}
+    article_dict = {"Arduino Uno" : 10, "Raspberry Pi 4" : 2, "LED 5mm rot" : 50}
 
     with open("table.sql", "r") as f:
         conn.executescript(f.read())
@@ -196,6 +216,11 @@ def test(conn):
         transaction(conn, customer, article_dict)
     except IntegrityError:
         print("Bestellung abgelehnt")
+
+    print(get_low_stock(conn))
+    print(get_critical_credit(conn))
+    print(get_revenue_today(conn))
+    print(get_check_consistency(conn))
 
 
 
