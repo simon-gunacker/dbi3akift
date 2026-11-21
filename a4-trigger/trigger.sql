@@ -1,5 +1,6 @@
 /* Aufgabe 1 */
 
+DROP TRIGGER IF EXISTS check_bestand;
 CREATE TRIGGER check_bestand
 BEFORE INSERT ON ausleihe
 BEGIN
@@ -12,6 +13,7 @@ BEGIN
     END;
 END;
 
+DROP TRIGGER IF EXISTS update_bestand;
 CREATE TRIGGER update_bestand
 AFTER INSERT ON ausleihe
 BEGIN
@@ -21,6 +23,7 @@ END;
 
 /* Aufgabe 2 */
 
+DROP TRIGGER IF EXISTS mahnung;
 CREATE TRIGGER mahnung
 AFTER UPDATE OF status ON ausleihe
 WHEN OLD.status = 'aktiv' AND NEW.status = 'gemahnt'
@@ -29,16 +32,39 @@ BEGIN
     UPDATE nutzer SET konto_guthaben = konto_guthaben - 2.00 WHERE id = NEW.nutzer_id;
 END;
 
-
-CREATE TRIGGER rückgabe
+DROP TRIGGER IF EXISTS rueckgabe;
+CREATE TRIGGER rueckgabe
 AFTER UPDATE OF status ON ausleihe
-WHEN OLD.status = 'aktiv' AND NEW.Status = 'beendet'
+WHEN OLD.status != 'beendet' AND NEW.Status = 'beendet'
 BEGIN
-    UPDATE medium SET bestand = bestand + 1 WHERE id = NEW.medium_id
-    UPDATE nutzer SET konto_guthaben = konto_guthaben + 2.00 WHERE id = NEW.nutzer_id;
+    UPDATE medium SET bestand = bestand + 1 WHERE id = NEW.medium_id;
 END;
 
 /* Aufgabe 3 */
+
+CREATE TABLE IF NOT EXISTS ebook_formular (
+    nutzername TEXT NOT NULL,
+    titel TEXT NOT NULL,
+    dauer INTEGER NOT NULL CHECK (dauer > 0)
+);
+
+DROP TRIGGER IF EXISTS ebook_ausleihe;
+CREATE TRIGGER ebook_ausleihe
+AFTER INSERT ON ebook_formular
+BEGIN
+    SELECT CASE
+        WHEN NOT EXISTS (SELECT 1 FROM medium WHERE titel = NEW.titel AND typ = 'ebook')
+        THEN RAISE(ABORT, 'Kein E-Book mit diesem Titel vorhanden.')
+END;
+
+    INSERT INTO ausleihe (nutzer_id, medium_id, rueckgabedatum)
+    VALUES (
+        (SELECT id FROM nutzer WHERE name = NEW.nutzername),
+        (SELECT id FROM medium WHERE titel = NEW.titel AND typ = 'ebook'),
+        DATE('now', NEW.dauer)
+        );
+END;
+
 
 
 
