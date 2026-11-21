@@ -1,14 +1,27 @@
+/* Aufgabe 1 */
+
 CREATE TRIGGER check_bestand
-BEFORE INSERT IN ausleihe
+BEFORE INSERT ON ausleihe
 WHEN (SELECT bestand FROM medium WHERE id = NEW.medium_id) <= 0
 BEGIN
-    RAISE(ABORT, 'bestand leer')
+    SELECT RAISE(ABORT, 'bestand leer');
 END;
 
 CREATE TRIGGER update_bestand
-AFTER INSERT IN ausleihe
+AFTER INSERT ON ausleihe
 BEGIN
-UPDATE medium SET bestand = bestand - 1 WHERE id = NEW.medium_id
+UPDATE medium SET bestand = bestand - 1 WHERE id = NEW.medium_id;
+END;
+
+
+/* Aufgabe 2 */
+
+CREATE TRIGGER mahnung
+AFTER UPDATE OF status ON ausleihe
+WHEN OLD.status = 'aktiv' AND NEW.status = 'gemahnt'
+BEGIN
+    INSERT INTO mahnung(ausleihe_id, betrag) VALUES (NEW.id, 2.00);
+    UPDATE nutzer SET konto_guthaben = konto_guthaben - 2.00 WHERE id = NEW.nutzer.id;
 END;
 
 
