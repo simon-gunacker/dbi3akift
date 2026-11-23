@@ -66,5 +66,22 @@ END;
 END;
 
 
+/* Aufgabe 4 */
+
+DROP TRIGGER IF EXISTS delete_data
+CREATE TRIGGER delete_data
+BEFORE DELETE ON nutzer
+BEGIN
+    DELETE FROM mahnung
+    WHERE ausleihe_id IN (SELECT id FROM ausleihe WHERE nutzer_id = OLD.id);
+
+    DELETE FROM ausleihe
+    WHERE ausleihe_id IN (SELECT id FROM ausleihe WHERE nutzer_id = OLD.id);
+
+    INSERT INTO system_log (aktion, info) VALUES ('Löschen', OLD.name || 'geloescht')
+END;
+
+/* Aufgabe 5 */
+
 
 
