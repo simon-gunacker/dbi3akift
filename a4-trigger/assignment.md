@@ -8,32 +8,33 @@ In einer Bibliothek sollen verschiedene Abläufe ohne manuelles Eingreifen funkt
 CREATE TABLE nutzer (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     name TEXT NOT NULL,
-    konto_guthaben DECIMAL(10,2) DEFAULT 0 CHECK (konto_guthaben >= 0)
+    konto_guthaben DECIMAL(10,2) DEFAULT 0
 );
 
 CREATE TABLE medium (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     titel TEXT NOT NULL,
     typ TEXT CHECK (typ IN ('buch', 'ebook')),
-    bestand INTEGER DEFAULT 0 CHECK (bestand >= 0)
+    bestand INTEGER DEFAULT 0 CHECK (bestand > 0)
 );
 
 CREATE TABLE ausleihe (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     nutzer_id INTEGER,
     medium_id INTEGER,
-    startdatum DATE DEFAULT DATE('now'),
-    rueckgabedatum DATE DEFAULT DATE('now', '+14 day'),
+    startdatum DATE DEFAULT (DATE('now')),
+    rueckgabedatum DATE DEFAULT (DATE('now', '+14 day')),
     status TEXT DEFAULT 'aktiv',  -- aktiv, beendet, gemahnt, gesperrt
     FOREIGN KEY (nutzer_id) REFERENCES nutzer(id),
     FOREIGN KEY (medium_id) REFERENCES medium(id)
-);
+);network.@device[0].ports='eth0' 'eth2' 'eth3'
+
 
 CREATE TABLE mahnung (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     ausleihe_id INTEGER,
-    betrag DECIMAL(10,2),
-    datum DATE DEFAULT DATE('now'),
+    betrag DECIMAL(10,2) CHECK (betrag >= 0),
+    datum DATE DEFAULT (DATE('now')),
     FOREIGN KEY (ausleihe_id) REFERENCES ausleihe(id)
 );
 

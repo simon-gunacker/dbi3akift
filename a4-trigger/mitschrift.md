@@ -51,7 +51,15 @@ INSERT INTO ebook_formular VALUES ('Anna Muster', 'Digitale Welten', 7);
 INSERT INTO ebook_formular VALUES ('Anna Muster', 'Der Zauberberg', 7); 
 **output: Error near line 18: Kein E-Book mit diesem Titel vorhanden.**
 
+INSERT INTO ebook_formular VALUES ('Anna Muster', 'Digitale Welten', -5);
+**output: Error near line 19: CHECK constraint failed: dauer > 0**
 
-INSERT INTO ebook_formular VALUES ('Anna Muster', 'Digitale Welten', -5); 
 
 SELECT * FROM ausleihe;
+
+## Aufgabe 4:
+
+## Aufgabe 6:
+
+Um einen Mahnunngsbeitrag von 0 bis negativ zu verhindern habe ich einen CHECK constraint in die mahnungs-Table eingefügt
+welche nachsieht, ob die eingefügten Beiträge über 0 liegen.

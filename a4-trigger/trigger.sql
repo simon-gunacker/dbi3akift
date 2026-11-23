@@ -83,5 +83,52 @@ END;
 
 /* Aufgabe 5 */
 
+DROP TRIGGER IF EXISTS log_bestand;
+CREATE TRIGGER log_bestand
+AFTER INSERT ON ausleihe
+BEGIN
+    INSERT INTO system_log (aktion, info)
+    VALUES ('ausleihe', 'Ausleihe ' || NEW.id || ': Nutzer ' || NEW.nutzer_id || ', Medium ' || NEW.medium_id);
+END;
+
+
+DROP TRIGGER IF EXISTS log_rueckgabe;
+CREATE TRIGGER log_rueckgabe
+AFTER UPDATE OF status ON ausleihe
+WHEN OLD.status != 'beendet' AND NEW.status = 'beendet'
+BEGIN
+    INSERT INTO system_log (aktion, info)
+    VALUES ('rueckgabe', 'Rueckgabe ' || NEW.id || ': Nutzer ' || NEW.nutzer_id || ', Medium ' || NEW.medium_id);
+END;
+
+
+DROP TRIGGER IF EXISTS log_mahnung;
+CREATE TRIGGER log_mahnung
+AFTER UPDATE OF status ON ausleihe
+WHEN OLD.status != 'gemahnt' AND NEW.status = 'gemahnt'
+BEGIN
+    INSERT INTO system_log (aktion, info)
+    VALUES ('mahnung', 'Mahnung ' || NEW.id || ': Medium ' || NEW.medium_id || ', Beitrag: ' || NEW.betrag);
+END;
+
+
+DROP TRIGGER IF EXISTS log_delete_medium;
+CREATE TRIGGER log_delete_medium
+AFTER DELETE ON medium
+BEGIN
+    INSERT INTO system_log (aktion, info)
+    VALUES ('medium_geloescht', 'Löschung ' || OLD.id || ': Buch ' || OLD.titel || ', Typ ' || OLD.typ);
+END;
+
+
+DROP TRIGGER IF EXISTS log_delete_user;
+CREATE TRIGGER log_delete_user
+AFTER DELETE ON nutzer
+BEGIN
+    INSERT INTO system_log (aktion, info)
+    VALUES ('user_geloescht', 'Benutzer ' || OLD.id || ': Name ' || OLD.name);
+END;
+
+
 
 
