@@ -73,3 +73,7 @@ SELECT * FROM view_ebook_ausleihe;
 INSERT INTO view_ebook_ausleihe (nutzername,titel, dauer) VALUES ('Anna Muster', 'Der Zauberberg', 7);
 SELECT * FROM ausleihe ORDER BY id;
 SELECT * FROM view_ebook_ausleihe;
+
+.print '--- 3.3 Unbekannter Nutzer will E-Book ausborgen - Fehler! ---'
+INSERT INTO view_ebook_ausleihe (nutzername, titel, dauer) VALUES ('Asmir Boesewicht', 'Digitale Welten', 7);
+SELECT * FROM ausleihe ORDER BY id;
