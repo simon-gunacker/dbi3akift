@@ -112,15 +112,24 @@ SELECT COUNT(*) AS anzahl_log_eintraege FROM system_log WHERE aktion = 'nutzer_g
 -- Neue Testnutzerin anlegen, weil schon alle gelöscht wurden
 INSERT INTO nutzer (name, konto_guthaben) VALUES ('Sonia Lauser', 20.00);
 
-.print '--- Sonia leiht "Programmieren lernen mit Python" aus - Log ausleihe ---'
+.print '--- 5.1 Sonia leiht "Programmieren lernen mit Python" aus - Log ausleihe ---'
 INSERT INTO ausleihe (nutzer_id, medium_id) VALUES (3, 2);
 SELECT * FROM system_log ORDER BY id DESC LIMIT 1;
 
-.print '--- Sonia gibt das Buch wieder zurück - Log rueckgabe ---'
+.print '--- 5.2 Sonia gibt das Buch wieder zurück - Log rueckgabe ---'
 UPDATE ausleihe SET status = 'beendet' WHERE id = 7;
 SELECT * FROM system_log ORDER BY id DESC LIMIT 1;
 
-.print '--- Sonia leiht Zauberberg aus und wird gemahnt - Log ausleihe und mahnung ---'
+.print '--- 5.3 Sonia leiht Zauberberg aus und wird gemahnt - Log ausleihe und mahnung ---'
 INSERT INTO ausleihe (nutzer_id, medium_id) VALUES (3, 1);
 UPDATE ausleihe SET status = 'gemahnt' WHERE id = 8;
 SELECT * FROM system_log ORDER BY id DESC LIMIT 3;
+
+.print '--- 5.4 Neues Medium anlegen und löschen - Log medium_geloescht ---'
+INSERT INTO medium (titel, typ, bestand) VALUES ('Fourth Wing', 'buch', 1);
+DELETE FROM medium WHERE titel = 'Fourth Wing';
+SELECT * FROM system_log ORDER BY id DESC LIMIT 1;
+
+.print '--- 5.5 Medium mit Ausleihe löschen (zauberberg) - Fehler, kein Log-Eintrag ---'
+DELETE FROM medium WHERE id = 1;
+SELECT COUNT(*) AS anzahl_medium_geloescht FROM system_log WHERE aktion = 'medium_geloescht';
