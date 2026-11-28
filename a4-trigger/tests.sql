@@ -94,9 +94,13 @@ SELECT * FROM mahnung;
 SELECT id, titel, bestand FROM medium;
 SELECT * FROM system_log;
 
-.print '--- 4.1 Anna löschen ---'
+.print '--- 4.2 Anna löschen ---'
 DELETE FROM nutzer WHERE id = 1;
 SELECT COUNT(*) AS annas_ausleihen FROM ausleihe WHERE nutzer_id = 1;
 SELECT COUNT(*) AS anzahl_mahnungen FROM mahnung;
 SELECT id, titel, bestand FROM medium;
 SELECT * FROM system_log;
+
+.print '--- 4.3 Nicht vorhandenen Nutzer löschen - nichts passiert, kein Eintrag im Log ---'
+DELETE FROM nutzer WHERE id = 67;
+SELECT COUNT(*) AS anzahl_log_eintraege FROM system_log;
