@@ -133,3 +133,6 @@ SELECT * FROM system_log ORDER BY id DESC LIMIT 1;
 .print '--- 5.5 Medium mit Ausleihe löschen (zauberberg) - Fehler, kein Log-Eintrag ---'
 DELETE FROM medium WHERE id = 1;
 SELECT COUNT(*) AS anzahl_medium_geloescht FROM system_log WHERE aktion = 'medium_geloescht';
+
+.print '--- 5.6 Auswertung v Anzahl der Einträge pro Aktion ---'
+SELECT aktion, COUNT(*) AS anzahl FROM system_log GROUP BY aktion ORDER BY aktion;
