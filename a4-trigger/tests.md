@@ -15,6 +15,8 @@ rm -f test.db && sqlite3 test.db < tests.sql
 - Die **Mahngebühr** beträgt pauschal **10,00 €** (Variante mit 0,30 €/Tag ist in `triggers.sql` auskommentiert).
 - Der `CHECK (konto_guthaben >= 0)` wurde aus dem Schema entfernt, da Anforderung 2 ein negatives Guthaben vorsieht.
 - Gesperrt ist ein Nutzer erst bei Guthaben **< 0 €**; bei genau 0 € darf er noch ausleihen.
+- Offene Ausleihen eines gelöschten Nutzers werden dem Bestand wieder gutgeschrieben.
+- Im Log wird beim Löschen nur die Nutzer-ID gespeichert, nicht der Name (Datenschutz).
 
 ## 1. Bestandsverwaltung
 
@@ -46,3 +48,11 @@ Ausleihe über die View `view_ebook_ausleihe` mit nur drei Angaben: Nutzername, 
 | T3.2 | Anna, „Der Zauberberg“ (Buch) über View | Fehler, keine Ausleihe | Fehler „kein E-Book mit diesem Titel“, weiterhin 6 Ausleihen |
 | T3.3 | „Carla Unbekannt“, „Digitale Welten“ über View | Fehler, keine Ausleihe | Fehler „Nutzer nicht gefunden“, weiterhin 6 Ausleihen |
 | T3.4 | Ben (−5 €), „Digitale Welten“ über View | Fehler durch Sperre aus Anforderung 2 | Fehler „Guthaben negativ, Konto gesperrt“, weiterhin 6 Ausleihen |
+
+## 4. Automatische Aufräumarbeiten
+
+| Test | Aktion | Erwartet | Ergebnis |
+|---|---|---|---|
+| T4.1 | Ben löschen (2 Ausleihen, 1 Mahnung, Zauberberg offen) | Ausleihen + Mahnung weg, Zauberberg +1, Log-Eintrag | Ben gelöscht, 0 Ausleihen, nur Mahnung 1 übrig, Zauberberg wieder 2, Log „Nutzer 2 gelöscht: 2 Ausleihe(n), 1 Mahnung(en) entfernt“ |
+| T4.2 | Anna löschen (4 Ausleihen, 1 Mahnung, 3 offen) | alles weg, Log-Eintrag | 0 Ausleihen, 0 Mahnungen, 2. Log-Eintrag |
+| T4.3 | Nicht vorhandenen Nutzer (ID 99) löschen | nichts passiert, kein Log | kein Fehler, weiterhin 2 Log-Einträge |
