@@ -126,6 +126,13 @@ END;
 CREATE TRIGGER trigger_nutzer_loeschen
 BEFORE DELETE ON nutzer
 BEGIN
+    UPDATE medium
+    SET bestand = bestand + (SELECT COUNT(*) FROM ausleihe
+                             WHERE medium_id = medium.id
+                             AND nutzer_id = OLD.id
+                             AND status != 'beendet')
+    WHERE id IN (SELECT medium_id FROM ausleihe WHERE nutzer_id = old.id AND status != 'beendet');
+
     DELETE FROM mahnung
     WHERE ausleihe_id IN (SELECT id FROM ausleihe WHERE nutzer_id = OLD.id);
 
