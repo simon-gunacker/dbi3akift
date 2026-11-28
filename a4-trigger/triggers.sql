@@ -126,6 +126,15 @@ END;
 CREATE TRIGGER trigger_nutzer_loeschen
 BEFORE DELETE ON nutzer
 BEGIN
+    INSERT INTO system_log (aktion, info)
+    VALUES(
+        'nutzer_geloescht',
+        'Nutzer ' || OLD.id || ' geloescht: '
+        || (SELECT COUNT(*) FROM ausleihe WHERE nutzer_id = OLD.id || ' Ausleihe(n), ')
+        || (SELECT COUNT(*) FROM mahnung WHERE ausleihe_id
+                            IN (SELECT id FROM ausleihe WHERE nutzer_id = OLD.id)) || ' Mahnunge(n) entfernt'
+    );
+
     UPDATE medium
     SET bestand = bestand + (SELECT COUNT(*) FROM ausleihe
                              WHERE medium_id = medium.id
