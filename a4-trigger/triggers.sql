@@ -117,3 +117,18 @@ BEGIN
         DATE('now', '+' || NEW.dauer || ' day')
     );
 END;
+
+-------------------------------------
+-- 4. Automatische Aufräumarbeiten --
+-------------------------------------
+
+-- Vor dem Löschen eines Nutzers werden zugehörige Daten gelöscht
+CREATE TRIGGER trigger_nutzer_loeschen
+BEFORE DELETE ON nutzer
+BEGIN
+    DELETE FROM mahnung
+    WHERE ausleihe_id IN (SELECT id FROM ausleihe WHERE nutzer_id = OLD.id);
+
+    DELETE FROM ausleihe
+    WHERE nutzer_id = OLD.id;
+END;
