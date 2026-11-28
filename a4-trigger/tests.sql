@@ -65,6 +65,11 @@ SELECT COUNT(*) AS anzahl_ausleihen FROM ausleihe;
 --------------------------------------
 
 .print '--- 3.1 Anna leiht E-Book "Digitale Welten" für 7 Tage aus ---'
-INSERT INTO view_ebook_ausleihe (nutzername, titel, dauer) VALUES('Anna Muster', 'Digitale Welten', 7);
+INSERT INTO view_ebook_ausleihe (nutzername, titel, dauer) VALUES ('Anna Muster', 'Digitale Welten', 7);
+SELECT * FROM ausleihe ORDER BY id;
+SELECT * FROM view_ebook_ausleihe;
+
+.print '--- 3.2 Ann will Buch "Der Zauberberg" als E-Book ausleihen - Fehler! ---'
+INSERT INTO view_ebook_ausleihe (nutzername,titel, dauer) VALUES ('Anna Muster', 'Der Zauberberg', 7);
 SELECT * FROM ausleihe ORDER BY id;
 SELECT * FROM view_ebook_ausleihe;
