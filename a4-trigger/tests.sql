@@ -119,3 +119,8 @@ SELECT * FROM system_log ORDER BY id DESC LIMIT 1;
 .print '--- Sonia gibt das Buch wieder zurück - Log rueckgabe ---'
 UPDATE ausleihe SET status = 'beendet' WHERE id = 7;
 SELECT * FROM system_log ORDER BY id DESC LIMIT 1;
+
+.print '--- Sonia leiht Zauberberg aus und wird gemahnt - Log ausleihe und mahnung ---'
+INSERT INTO ausleihe (nutzer_id, medium_id) VALUES (3, 1);
+UPDATE ausleihe SET status = 'gemahnt' WHERE id = 8;
+SELECT * FROM system_log ORDER BY id DESC LIMIT 3;
