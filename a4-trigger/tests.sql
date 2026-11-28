@@ -104,3 +104,18 @@ SELECT * FROM system_log WHERE aktion = 'nutzer_geloescht';
 .print '--- 4.3 Nicht vorhandenen Nutzer löschen - nichts passiert, kein Eintrag im Log ---'
 DELETE FROM nutzer WHERE id = 67;
 SELECT COUNT(*) AS anzahl_log_eintraege FROM system_log WHERE aktion = 'nutzer_geloescht';
+
+---------------------------------------
+-- 5. Nachvollziehbarkeit Änderungen --
+---------------------------------------
+
+-- Neue Testnutzerin anlegen, weil schon alle gelöscht wurden
+INSERT INTO nutzer (name, konto_guthaben) VALUES ('Sonia Lauser', 20.00);
+
+.print '--- Sonia leiht "Programmieren lernen mit Python" aus - Log ausleihe ---'
+INSERT INTO ausleihe (nutzer_id, medium_id) VALUES (3, 2);
+SELECT * FROM system_log ORDER BY id DESC LIMIT 1;
+
+.print '--- Sonia gibt das Buch wieder zurück - Log rueckgabe ---'
+UPDATE ausleihe SET status = 'beendet' WHERE id = 7;
+SELECT * FROM system_log ORDER BY id DESC LIMIT 1;
