@@ -132,7 +132,7 @@ BEGIN
         'Nutzer ' || OLD.id || ' geloescht: '
         || (SELECT COUNT(*) FROM ausleihe WHERE nutzer_id = OLD.id) || ' Ausleihe(n), '
         || (SELECT COUNT(*) FROM mahnung WHERE ausleihe_id
-                            IN (SELECT id FROM ausleihe WHERE nutzer_id = OLD.id)) || ' Mahnunge(n) entfernt'
+                            IN (SELECT id FROM ausleihe WHERE nutzer_id = OLD.id)) || ' Mahnung(en) entfernt'
     );
 
     UPDATE medium
