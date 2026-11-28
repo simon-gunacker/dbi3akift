@@ -152,3 +152,10 @@ SELECT COUNT(*) AS anzahl_mahnungen FROM mahnung;
 .print '--- 6.3 Mahnung mit 10 EUR - erlaubt ---'
 INSERT INTO mahnung (ausleihe_id, betrag) VALUES (8, 10);
 SELECT * FROM mahnung;
+
+.print '--- 6.4 Betrag v bestehender Mahnung wird auf 0EUR geändert - Fehler! ---'
+UPDATE mahnung SET betrag = 0 WHERE id = 3;
+SELECT * FROM mahnung WHERE id = 3;
+
+.print '--- 6.5 Kein Log-Eintrag für abgelehnte Mahnungen ---'
+SELECT * FROM system_log WHERE aktion = 'mahnung';
