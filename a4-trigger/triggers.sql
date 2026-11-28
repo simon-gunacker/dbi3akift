@@ -195,7 +195,15 @@ END;
 -- Keine Mahnung mit 0 EUR oder negativem Betrag anlegen
 CREATE TRIGGER trigger_mahnung_betrag_pruefen_insert
 BEFORE INSERT ON mahnung
-WHEN NEW.betrag IS NULL OR NEW.betrag <= 0;
+WHEN NEW.betrag IS NULL OR NEW.betrag <= 0
 BEGIN
     SELECT RAISE(ABORT, "Mahnung nicht möglich: Betrag muss höher als 0 EUR sein");
+END;
+
+-- Nachträglich Mahnung nicht auf Betrag 0 EUR oder weniger ändern
+CREATE TRIGGER trigger_mahnung_betrag_pruefen_update
+BEFORE UPDATE OF betrag ON mahnung
+WHEN NEW.betrag IS NULL OR NEW.betrag <= 0
+BEGIN
+    SELECT RAISE(ABORT, 'Mahnbetrag muss größer 0.00 EUR sein!');
 END;
