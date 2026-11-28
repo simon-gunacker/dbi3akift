@@ -171,3 +171,11 @@ BEGIN
     VALUES ('rueckgabe',
             'Ausleihe ' || NEW.id || ': Nutzer ' || NEW.nutzer_id || ', Medium ' || NEW.medium_id);
 END;
+
+-- Mahnung protokollieren
+CREATE TRIGGER trigger_log_mahnung
+AFTER INSERT ON mahnung
+BEGIN
+    VALUES ('mahnung',
+            'Mahnung ' || NEW.id || ': Ausleihe ' || NEW.ausleihe_id || ', Betrag ' || NEW.betrag || ' EUR');
+END;
