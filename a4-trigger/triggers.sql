@@ -130,7 +130,7 @@ BEGIN
     VALUES(
         'nutzer_geloescht',
         'Nutzer ' || OLD.id || ' geloescht: '
-        || (SELECT COUNT(*) FROM ausleihe WHERE nutzer_id = OLD.id || ' Ausleihe(n), '
+        || (SELECT COUNT(*) FROM ausleihe WHERE nutzer_id = OLD.id) || ' Ausleihe(n), '
         || (SELECT COUNT(*) FROM mahnung WHERE ausleihe_id
                             IN (SELECT id FROM ausleihe WHERE nutzer_id = OLD.id)) || ' Mahnunge(n) entfernt'
     );
