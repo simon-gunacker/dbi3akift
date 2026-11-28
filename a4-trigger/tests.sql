@@ -81,3 +81,15 @@ SELECT * FROM ausleihe ORDER BY id;
 .print '--- 3.4 Ben (-5 €, gesperrt) will E-Book ausleihen - Fehler! ---'
 INSERT INTO view_ebook_ausleihe (nutzername, titel, dauer) VALUES ('Ben Beispiel', 'Digitale Welten', 7);
 SELECT * FROM ausleihe ORDER BY id;
+
+-------------------------------------
+-- 4. Automatische Aufräumarbeiten --
+-------------------------------------
+
+.print '--- 4.1 Ben löschen ---'
+DELETE FROM nutzer WHERE id = 2;
+SELECT * FROM nutzer;
+SELECT COUNT(*) AS bens_ausleihen FROM ausleihe WHERE nutzer_id = 2;
+SELECT * FROM mahnung;
+SELECT id, titel, bestand FROM medium;
+SELECT * FROM system_log;
