@@ -148,3 +148,7 @@ SELECT COUNT(*) AS anzahl_mahnungen FROM mahnung;
 .print '--- 6.2 Mahnung mit -5 EUR - Fehler! ---'
 INSERT INTO mahnung (ausleihe_id, betrag) VALUES (8, -5);
 SELECT COUNT(*) AS anzahl_mahnungen FROM mahnung;
+
+.print '--- 6.3 Mahnung mit 10 EUR - erlaubt ---'
+INSERT INTO mahnung (ausleihe_id, betrag) VALUES (8, 10);
+SELECT * FROM mahnung;
