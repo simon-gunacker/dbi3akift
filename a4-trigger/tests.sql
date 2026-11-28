@@ -93,3 +93,10 @@ SELECT COUNT(*) AS bens_ausleihen FROM ausleihe WHERE nutzer_id = 2;
 SELECT * FROM mahnung;
 SELECT id, titel, bestand FROM medium;
 SELECT * FROM system_log;
+
+.print '--- 4.1 Anna löschen ---'
+DELETE FROM nutzer WHERE id = 1;
+SELECT COUNT(*) AS annas_ausleihen FROM ausleihe WHERE nutzer_id = 1;
+SELECT COUNT(*) AS anzahl_mahnungen FROM mahnung;
+SELECT id, titel, bestand FROM medium;
+SELECT * FROM system_log;
