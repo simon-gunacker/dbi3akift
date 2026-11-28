@@ -136,3 +136,15 @@ SELECT COUNT(*) AS anzahl_medium_geloescht FROM system_log WHERE aktion = 'mediu
 
 .print '--- 5.6 Auswertung v Anzahl der Einträge pro Aktion ---'
 SELECT aktion, COUNT(*) AS anzahl FROM system_log GROUP BY aktion ORDER BY aktion;
+
+------------------------------
+-- 6. Plausibilitätsprüfung --
+------------------------------
+
+.print '--- 6.1 Mahnung mit 0 EUR - Fehler! ---'
+INSERT INTO mahnung (ausleihe_id, betrag) VALUES (8, 0);
+SELECT COUNT(*) AS anzahl_mahnungen FROM mahnung;
+
+.print '--- 6.2 Mahnung mit -5 EUR - Fehler! ---'
+INSERT INTO mahnung (ausleihe_id, betrag) VALUES (8, -5);
+SELECT COUNT(*) AS anzahl_mahnungen FROM mahnung;
