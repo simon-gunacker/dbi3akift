@@ -35,3 +35,14 @@ rm -f test.db && sqlite3 test.db < tests.sql
 | T2.4 | Ben leiht „Der Zauberberg“ mit abgelaufener Frist (ID 4) → gemahnt | Mahnung 10 €, Ben 5 € → −5 € | 2 Mahnungen, Ben −5 € |
 | T2.5 | Ben (−5 €) will „Digitale Welten“ ausleihen | Fehler, keine neue Ausleihe | Fehler „Guthaben negativ, Konto gesperrt“, weiterhin 4 Ausleihen |
 | T2.6 | Anna (0 €) leiht „Digitale Welten“ | Ausleihe erlaubt | kein Fehler, 5 Ausleihen |
+
+## 3. Vereinfachte Ausleihe von E-Books
+
+Ausleihe über die View `view_ebook_ausleihe` mit nur drei Angaben: Nutzername, Titel, Dauer in Tagen. Der `INSTEAD OF`-Trigger sucht `nutzer_id` und `medium_id` heraus, berechnet das Rückgabedatum und legt eine normale Ausleihe an. Die Regeln aus Anforderung 1 und 2 (Bestand, Sperre) gelten dadurch auch hier.
+
+| Test | Aktion | Erwartet | Ergebnis |
+|---|---|---|---|
+| T3.1 | Anna, „Digitale Welten“, 7 Tage über View | Ausleihe mit nutzer_id 1, medium_id 3, Rückgabe heute + 7 Tage | Ausleihe ID 6 angelegt, Rückgabedatum 2026-12-05, Status aktiv; View zeigt Dauer 7 |
+| T3.2 | Anna, „Der Zauberberg“ (Buch) über View | Fehler, keine Ausleihe | Fehler „kein E-Book mit diesem Titel“, weiterhin 6 Ausleihen |
+| T3.3 | „Carla Unbekannt“, „Digitale Welten“ über View | Fehler, keine Ausleihe | Fehler „Nutzer nicht gefunden“, weiterhin 6 Ausleihen |
+| T3.4 | Ben (−5 €), „Digitale Welten“ über View | Fehler durch Sperre aus Anforderung 2 | Fehler „Guthaben negativ, Konto gesperrt“, weiterhin 6 Ausleihen |
