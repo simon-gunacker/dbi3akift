@@ -148,3 +148,16 @@ BEGIN
     DELETE FROM ausleihe
     WHERE nutzer_id = OLD.id;
 END;
+
+---------------------------------------
+-- 5. Nachvollziehbarkeit Änderungen --
+---------------------------------------
+
+-- Neue Ausleihe protokollieren
+CREATE TRIGGER trigger_log_ausleihe
+AFTER INSERT ON ausleihe
+BEGIN
+    INSERT INTO system_log (aktion, info)
+    VALUES ('ausleihe',
+            'Ausleihe ' || NEW.id || ': Nutzer ' || NEW.nutzer_id || ', Medium ' || NEW.medium_id || ', Rückgabe bis ' || NEW.rueckgabedatum);
+END;
