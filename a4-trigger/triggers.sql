@@ -179,3 +179,11 @@ BEGIN
     VALUES ('mahnung',
             'Mahnung ' || NEW.id || ': Ausleihe ' || NEW.ausleihe_id || ', Betrag ' || NEW.betrag || ' EUR');
 END;
+
+-- Löschen von Medium protokollieren
+CREATE TRIGGER trigger_log_medium_loeschen
+AFTER INSERT ON medium
+BEGIN
+    VALUES ('medium_geloescht',
+            'Medium ' || OLD.id || ' (' || OLD.titel || ') gelöscht');
+END;
