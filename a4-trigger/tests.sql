@@ -77,3 +77,7 @@ SELECT * FROM view_ebook_ausleihe;
 .print '--- 3.3 Unbekannter Nutzer will E-Book ausborgen - Fehler! ---'
 INSERT INTO view_ebook_ausleihe (nutzername, titel, dauer) VALUES ('Asmir Boesewicht', 'Digitale Welten', 7);
 SELECT * FROM ausleihe ORDER BY id;
+
+.print '--- 3.4 Ben (-5 €, gesperrt) will E-Book ausleihen - Fehler! ---'
+INSERT INTO view_ebook_ausleihe (nutzername, titel, dauer) VALUES ('Ben Beispiel', 'Digitale Welten', 7);
+SELECT * FROM ausleihe ORDER BY id;
