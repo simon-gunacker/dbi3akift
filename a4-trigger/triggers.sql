@@ -85,3 +85,35 @@ WHEN COALESCE ((SELECT konto_guthaben FROM nutzer WHERE id = NEW.nutzer_id), 0) 
 BEGIN
     SELECT RAISE(ABORT, 'Ausleihen nicht möglich: Guthaben negativ, Konto gesperrt');
 END;
+
+--------------------------------------
+-- 3. Vereinfachte Ausleihe e-Books --
+--------------------------------------
+
+-- View für vereinfachte Abfrage
+CREATE VIEW view_ebook_ausleihe AS
+SELECT n.name AS nutzername, 
+       m.titel AS titel, 
+       CAST(julianday(a.rueckgabedatum) - julianday(a.startdatum) AS INTEGER) AS dauer
+FROM ausleihe a
+JOIN nutzer n ON n.id = a.nutzer_id
+JOIN medium m ON m.id = a.medium_id
+WHERE m.typ = 'ebook';
+
+-- INSERT auf View abfangen mit Trigger und dafür eine echte Ausleihe anlegen
+CREATE TRIGGER trigger_ebook_ausleihe_view
+INSTEAD OF INSERT ON view_ebook_ausleihe
+BEGIN
+    SELECT RAISE(ABORT, 'E-Book-Ausleihe nicht möglich: Nutzer nicht gefunden')
+    WHERE NOT EXISTS (SELECT id FROM nutzer WHERE name = NEW.nutzername);
+
+    SELECT RAISE(ABORT, 'E-Book-Ausleihe nicht möglich: kein E-Book mit diesem Titel')
+    WHERE NOT EXISTS (SELECT id FROM medium WHERE titel = NEW.titel AND typ = 'ebook');
+
+    INSERT INTO ausleihe (nutzer_id, medium_id, rueckgabedatum)
+    VALUES (
+        (SELECT id FROM nutzer WHERE name = NEW.nutzername),
+        (SELECT id FROM medium WHERE titel = NEW.titel AND typ = 'ebook'),
+        DATE('now', '+' || NEW.dauer || ' day')
+    );
+END;
