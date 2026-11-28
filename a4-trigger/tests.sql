@@ -52,10 +52,19 @@ UPDATE ausleihe SET status = 'gemahnt' WHERE id = 4;
 SELECT * FROM mahnung;
 SELECT id, name, konto_guthaben FROM nutzer WHERE id = 2;
 
-.print '--- 2.5 Ben (-5€), will "Digitale Welt" ausliehen, gesperrt, Fehler! ---'
+.print '--- 2.5 Ben (-5€), will "Digitale Welten" ausleihen, gesperrt, Fehler! ---'
 INSERT INTO ausleihe (nutzer_id, medium_id) VALUES (2, 3);
 SELECT COUNT(*) AS anzahl_ausleihen FROM ausleihe;
 
-.print '--- 2.6 Anna (0€), leiht "Digitale Welt" aus - erlaubt ---'
+.print '--- 2.6 Anna (0€), leiht "Digitale Welten" aus - erlaubt ---'
 INSERT INTO ausleihe (nutzer_id, medium_id) VALUES (1, 3);
 SELECT COUNT(*) AS anzahl_ausleihen FROM ausleihe;
+
+--------------------------------------
+-- 3. Vereinfachte Ausleihe e-Books --
+--------------------------------------
+
+.print '--- 3.1 Anna leiht E-Book "Digitale Welten" für 7 Tage aus ---'
+INSERT INTO view_ebook_ausleihe (nutzername, titel, dauer) VALUES('Anna Muster', 'Digitale Welten', 7);
+SELECT * FROM ausleihe ORDER BY id;
+SELECT * FROM view_ebook_ausleihe;
