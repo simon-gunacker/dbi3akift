@@ -161,3 +161,13 @@ BEGIN
     VALUES ('ausleihe',
             'Ausleihe ' || NEW.id || ': Nutzer ' || NEW.nutzer_id || ', Medium ' || NEW.medium_id || ', Rückgabe bis ' || NEW.rueckgabedatum);
 END;
+
+-- Rückgabe protokollieren
+CREATE TRIGGER trigger_log_rueckgabe
+AFTER UPDATE OF status ON ausleihe
+WHEN NEW.status = 'beendet' AND OLD.status != 'beendet'
+BEGIN
+    INSERT INTO system_log (aktion, info)
+    VALUES ('rueckgabe',
+            'Ausleihe ' || NEW.id || ': Nutzer ' || NEW.nutzer_id || ', Medium ' || NEW.medium_id);
+END;
