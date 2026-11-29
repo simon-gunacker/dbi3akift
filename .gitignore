@@ -3,3 +3,6 @@
 
 # Python specific
 __pycache__/
+
+# general
+*_en.md

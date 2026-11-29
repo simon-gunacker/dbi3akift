@@ -71,7 +71,10 @@ SELECT
     a.id, 
     n.name AS username, 
     m.titel AS title, 
-    duration AS duration, -- Needs calculated duration
+    CAST((JULIANDAY(a.rueckgabedatum) - JULIANDAY(a.startdatum) AS INTEGER) 
+        AS duration, -- Needs calculated duration
+    a.startdatum, 
+    a.rueckgabedatum
     a.status, 
     n.konto_guthaben, 
     m.bestand
@@ -82,13 +85,15 @@ WHERE m.typ = 'ebook';
 
 -- E-book automation trigger
 CREATE TRIGGER trg_ebook_borrow_auto_process
-AFTER INSERT ON ausleihe
+INSTEAD OF INSERT ON v_ebook_borrow -- updates view and all separate tables
 FOR EACH ROW
 BEGIN
-    INSERT INTO ausleihe (nutzer_id, medium_id, status) 
+    INSERT INTO ausleihe (nutzer_id, medium_id, rueckgabedatum, status) 
     VALUES (
         (SELECT id FROM nutzer WHERE name = NEW.username),
         (SELECT id FROM medium WHERE titel = NEW.title),
+        DATE('now')
+        DATE('now', '+' || duration || ' day')
         'aktive'
     );
 
