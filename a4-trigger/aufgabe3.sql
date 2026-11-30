@@ -1,8 +1,7 @@
 --Aufgabe 3
 
 CREATE VIEW ebook_ausleihe AS
-SELECT n.name  AS nutzername, m.titel AS titel,
-    CAST(julianday(a.rueckgabedatum) - julianday(a.startdatum) AS INTEGER) AS dauer
+SELECT n.name  AS nutzername, m.titel AS titel, 14 AS dauer  --14 tage als dauer
 FROM ausleihe a
 JOIN nutzer n ON n.id = a.nutzer_id
 JOIN medium m ON m.id = a.medium_id
