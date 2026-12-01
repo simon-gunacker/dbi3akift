@@ -116,7 +116,7 @@ def get_check_consistency(conn):
     for row in cursor:
         expected = start[row["id"]] + row["summe"]
         if expected != row["lagerbestand"]:
-            no_match.append(row["id"], row["lagerbestand"], expected)
+            no_match.append((row["id"], row["lagerbestand"], expected))
 
     return no_match
 

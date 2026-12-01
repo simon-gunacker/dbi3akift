@@ -1,4 +1,3 @@
-```sql
 -- Artikel im Lager
 CREATE TABLE artikel (
     id INTEGER PRIMARY KEY,
