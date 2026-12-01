@@ -78,7 +78,7 @@ BEGIN
     DELETE FROM ausleihe
     WHERE ausleihe_id IN (SELECT id FROM ausleihe WHERE nutzer_id = OLD.id);
 
-    INSERT INTO system_log (aktion, info) VALUES ('Löschen', OLD.name || 'geloescht')
+    INSERT INTO system_log (aktion, info) VALUES ('Löschen', OLD.name || ' geloescht')
 END;
 
 /* Aufgabe 5 */
