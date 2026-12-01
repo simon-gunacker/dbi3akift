@@ -1,6 +1,5 @@
 from sqlite3 import connect
 import random
-from tkinter.font import names
 
 random.seed(42)
 
@@ -12,7 +11,6 @@ kunde_list_nachname = ["Müller", "Schmidt", "Schneider", "Fischer", "Weber", "M
 def convert_dict(cursor, row):
     result_dict = {}
     col_infos = cursor.description
-
     for i in range(len(col_infos)):
         name_col = col_infos[i][0]
         value = row[i]
