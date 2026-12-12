@@ -18,22 +18,34 @@ CREATE TABLE mitglied (
 CREATE TABLE reservierung (
     id INT
     , res_index INT
+    , mitglied_id INT
+    , buch_id INT
     , reserviert_am DATE
     , gueltig_bis DATE
     , status VARCHAR
     , PRIMARY KEY (id, res_index)
+    , FOREIGN KEY mitglied_id
+        REFERENCES mitglied(id)
+    , FOREIGN KEY buch_id
+        REFERENCES buch(id)
 );
 
 CREATE TABLE ausleihe (
     id INT
     , ausleihe_index INT
-    ausleihdatum DATE
+    , mitglied_id INT
+    , buch_id INT
+    , ausleihdatum DATE
     , faelligkeitsdatum DATE
     , rueckgabedatum DATE
     , mahngebuehr DECIMAL
     , bearbeiter_name VARCHAR
     , bearbeiter_abteilung VARCHAR
     , PRIMARY KEY (id, ausleihe_index)
+    , FOREIGN KEY mitglied_id
+        REFERENCES mitglied(id)
+    , FOREIGN KEY buch_id
+        REFERENCES buch(id)
 );
 
 CREATE TABLE buchexemplar (
