@@ -1,8 +1,3 @@
-
-
-
-
-
 -- aufgabe 3 - 2. NF
 
 -- in allen tabellen ist eine spalte index, die teil des
@@ -41,6 +36,7 @@ CREATE TABLE reservierung (
         REFERENCES buch(id)
 );
 
+-- 2. NF erfüllt
 CREATE TABLE ausleihe (
     id INT
     , mitglied_id INT
@@ -85,6 +81,7 @@ CREATE TABLE exemplar (
         REFERENCES buch(id)
 );
 
+-- 2. NF erfüllt
 CREATE TABLE buch_autor (
     autor_id INT
     , buch_id INT
@@ -95,11 +92,13 @@ CREATE TABLE buch_autor (
         REFERENCES autor(id)
 );
 
+-- 2. NF erfüllt
 CREATE TABLE autor (
     id INT
     , name VARCHAR
 );
 
+-- 2. NF erfüllt
 CREATE TABLE audit_log (
     id INT
     , audit_index INT
