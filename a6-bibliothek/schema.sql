@@ -24,9 +24,9 @@ CREATE TABLE reservierung (
     , gueltig_bis DATE
     , status VARCHAR
     , PRIMARY KEY (id, res_index)
-    , FOREIGN KEY mitglied_id
+    , FOREIGN KEY (mitglied_id)
         REFERENCES mitglied(id)
-    , FOREIGN KEY buch_id
+    , FOREIGN KEY (buch_id)
         REFERENCES buch(id)
 );
 
@@ -42,9 +42,9 @@ CREATE TABLE ausleihe (
     , bearbeiter_name VARCHAR
     , bearbeiter_abteilung VARCHAR
     , PRIMARY KEY (id, ausleihe_index)
-    , FOREIGN KEY mitglied_id
+    , FOREIGN KEY (mitglied_id)
         REFERENCES mitglied(id)
-    , FOREIGN KEY buch_id
+    , FOREIGN KEY (buch_id)
         REFERENCES buch(id)
 );
 
