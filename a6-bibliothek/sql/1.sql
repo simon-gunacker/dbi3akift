@@ -65,7 +65,7 @@ CREATE TABLE buchexemplar (
 );
 
 CREATE TABLE audit_log (
-    id INT
+    id INT PRIMARY KEY
     , audit_index INT
     , tabelle VARCHAR
     , aktion VARCHAR

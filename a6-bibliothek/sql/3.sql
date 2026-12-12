@@ -66,8 +66,22 @@ CREATE TABLE buch (
     , verlagname VARCHAR
     , verlagsort VARCHAR
     , titel VARCHAR
-    , kategorie VARCHAR
     , PRIMARY KEY (isbn)
+);
+
+CREATE TABLE kategorie (
+    id INT PRIMARY KEY
+    , name VARCHAR
+);
+
+CREATE TABLE buch_kategorie (
+    buch_id INT
+    , kategorie_id INT
+    , PRIMARY KEY (buch_id, kategorie_id)
+    , FOREIGN KEY (buch_id)
+        REFERENCES buch(id)
+    , FOREIGN KEY (kategorie_id)
+        REFERENCES kategorie(id)
 );
 
 -- neu
@@ -94,7 +108,7 @@ CREATE TABLE buch_autor (
 
 -- 2. NF erfüllt
 CREATE TABLE autor (
-    id INT
+    id INT PRIMARY KEY
     , name VARCHAR
 );
 
