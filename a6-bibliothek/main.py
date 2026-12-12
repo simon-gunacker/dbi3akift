@@ -2,6 +2,7 @@ from sqlite3 import connect
 
 def main():
     DB = "bibliothek.db"
+    SQL_PATH = "sql/"
     TASKS = ["1", "2", "3", "4"]
 
     with open(DB, "w") as db:
@@ -16,7 +17,7 @@ def main():
 
     with connect(DB) as con:
         # cur = con.cursor()
-        with open(FILE, "r") as f:
+        with open(SQL_PATH + FILE, "r") as f:
             script = f.read()
             con.executescript(script)
 
