@@ -55,6 +55,9 @@ CREATE TABLE ausleihe (
 -- autoren verletzt atomarität bzw. wäre
 -- eine wiederholungsgruppe - kardinalität - m to n daher
 -- zwischentabelle nötig
+--
+-- wenn man davon ausgeht, dass ein buch mehrere kategorien hat ist
+-- die spalte kategorie nicht atomar
 CREATE TABLE buchexemplar (
     isbn INT
     , buch_index INT
@@ -64,11 +67,26 @@ CREATE TABLE buchexemplar (
     , verlagname VARCHAR
     , verlagsort VARCHAR
     , titel VARCHAR
-    , kategorie VARCHAR
     , regalstandort VARCHAR
     , zustand VARCHAR
     , verfügbar VARCHAR
     , PRIMARY KEY (buch_index, isbn, exemplar_nr)
+);
+
+CREATE TABLE kategorie (
+    id INT PRIMARY KEY
+    , name VARCHAR
+);
+
+-- neu
+CREATE TABLE buch_kategorie (
+    buch_id INT
+    , kategorie_id INT
+    , PRIMARY KEY (buch_id, kategorie_id)
+    , FOREIGN KEY (buch_id)
+        REFERENCES buchexemplar(id)
+    , FOREIGN KEY (kategorie_id)
+        REFERENCES kategorie(id)
 );
 
 --neu

@@ -3,4 +3,4 @@ __pycache__/
 *.db
 *.db-journal
 *.kate-swp
-
+*.pdf
