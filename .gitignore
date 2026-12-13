@@ -4,5 +4,8 @@
 # Python specific
 __pycache__/
 
-# general
+# General
+# English translation of the assignment
 *_en.md
+
+example_solution/
