@@ -6,3 +6,8 @@ Das Attribut Autoren verletzt die erste Normalform, weil ein Autor aus einem Vor
 
 Stattdessen habe ich eine neue Tabelle "Autor" mit den Attributen "index", "Vorname" und "Nachname" erstellt, die eine "many to many" Beziehnung zu Buchexemplar hat.
 
+## Aufgabe 3
+
+In der Tabelle Buchexemplar wird die zweite Normalform verletzt, da manche Eigenschaften vom Buch (ISBN) abhängen, und manche nur von einer Variante des Buches (Exemplar-Nr.) abhängen.
+
+Deswegen habe ich aus der Tabelle Buchexemplar gewisse Attribute herausgenommen, die nur abhängig vom ISBN sind, und mit denen eine neue Tabelle "Buch" erstellt. Diese hat eine "one to many" Beziehung zur Tabelle Buchexemplar.
