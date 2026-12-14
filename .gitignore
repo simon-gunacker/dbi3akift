@@ -1,0 +1,9 @@
+# Markdown-Dateien
+*.md
+
+# Datenbank-Dateien
+*.db
+
+# Python-Cache
+__pycache__/
+*.py[cod]
