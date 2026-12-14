@@ -1,0 +1,5 @@
+CREATE TABLE IF NOT EXISTS persons (
+    id INTEGER PRIMARY KEY NOT NULL,
+    first TEXT,
+    last TEXT
+);
