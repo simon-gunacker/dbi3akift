@@ -1,0 +1,16 @@
+## Design Patterns
+Das am meist benutzte modell
+MVC => Model, View, Controller
+Model = alles mit Daten
+Controller = Buisnisses logic
+View = GUI
+- Man kann überall seine speziallisten in ein layer setzen.
+
+Im Model liegt =>
+  DBMS (Verwaltet die Datenbanken)
+    /\
+  Die View muss auf die db zugreifen können ohne das sie select sql nutzen
+  - Um das machen zu können macht man eine API (http)
+  - Die API soll dann auch keine selects machen können weil dann steht => ORM (Relationales mapping) Für jede Tabelle gibt es eine Klasse
+
+  Full Stack => von Backend bis zum Frontend
