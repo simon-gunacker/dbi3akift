@@ -1,10 +1,16 @@
 # Databank
-*.db
+**/*.db
+**/*.sqlite
+# **/models/
 
 # Python specific
 __pycache__/
 
 # General
+**/package.json
+**/package-lock.json
+**/node_modules
+**/*.old
 # English translation of the assignment
 *_en.md
 
