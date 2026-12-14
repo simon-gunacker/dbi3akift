@@ -1,6 +1,10 @@
 __pycache__/
+node_modules/
+models/
 
 *.db
 *.db-journal
 *.kate-swp
 *.pdf
+*.sqlite
+
