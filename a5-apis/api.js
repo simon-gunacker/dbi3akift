@@ -1,4 +1,5 @@
 const express = require('express')
+const { Person } = require('./orm')
 
 const app = express()
 
@@ -14,7 +15,7 @@ app.get('/', (req, res) => {
 }) 
 
 app.get('/persons', (req, res) => {
-  Person.findAll();
+  res.send(Person.findAll());
 }) 
 
 app.post('/persons', (req, res) => {
