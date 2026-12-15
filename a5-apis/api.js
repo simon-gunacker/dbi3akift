@@ -3,6 +3,8 @@ const { Person } = require('./orm')
 
 const app = express()
 
+const convert = () {}
+
 app.listen(3000, '127.0.0.1', error => {
   // Der erste Error ist der Funktions name
   console.error(error);
@@ -14,7 +16,7 @@ app.get('/', (req, res) => {
   res.send("Hallo Welt");
 }) 
 
-app.get('/persons', async (req, res) => {
+app.get('/persons', convert,  async (req, res) => {
   // convert request to json
   res.json(await Person.findAll());
 }) 
