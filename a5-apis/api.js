@@ -15,6 +15,7 @@ app.get('/', (req, res) => {
 }) 
 
 app.get('/persons', async (req, res) => {
+  // convert request to json
   res.json(await Person.findAll());
 }) 
 
