@@ -14,3 +14,7 @@ Im Model liegt =>
   - Die API soll dann auch keine selects machen können weil dann steht => ORM (Relationales mapping) Für jede Tabelle gibt es eine Klasse
 
   Full Stack => von Backend bis zum Frontend
+
+## Vorteile
+- Ich kann alles verteilen auf Servern 
+- Wenn ich für Handy baue kann ich einfach eine neue View bauen und brauche das Backend nicht neu machen
