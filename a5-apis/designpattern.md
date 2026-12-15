@@ -25,3 +25,6 @@ Im Model liegt =>
   - R = GET
   - U = PUT/PATCH (PUt = ich möchte einen ganzen datensatz aktualisieren, PATCH ich möchte nur einen Teil)
   - D = DELETE
+
+## Webserver
+- Ist nur eine while die auf req, resp lauscht
