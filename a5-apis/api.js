@@ -32,8 +32,12 @@ app.post('/persons', async (req, res) => {
   res.json(person);
 });
 
-app.put('/persons/:id', (req, res) => {
-  res.send("Hallo Welt");
+app.put('/persons/:id', async (req, res) => {
+  await Person.update(req.body,
+    { where: {
+      id: req.params.id } });
+  const person = await Person.findByPk(req.params.id);
+  res.json(person);
 }) 
 
 app.delete('/persons/:id', (req, res) => {
