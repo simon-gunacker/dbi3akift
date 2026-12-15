@@ -10,6 +10,7 @@ npm install sequelize sqlite3
 ```
 
 # Command for Sequelize Auto
+This auto generates the models:
 ```bash
 npm i -D sequelize-auto
 
@@ -37,3 +38,5 @@ In JS there's a similar structure as in Python's `if __name__ == '__main__':` it
 There's a "try, catch" `.finally()` and `.catch()` section to close the connection 
 or throw an error
 
+## API
+For the communication between the View and the Model.
