@@ -14,8 +14,8 @@ app.get('/', (req, res) => {
   res.send("Hallo Welt");
 }) 
 
-app.get('/persons', (req, res) => {
-  res.send(Person.findAll());
+app.get('/persons', async (req, res) => {
+  res.send(await Person.findAll());
 }) 
 
 app.post('/persons', (req, res) => {
