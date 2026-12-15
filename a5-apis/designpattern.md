@@ -18,3 +18,10 @@ Im Model liegt =>
 ## Vorteile
 - Ich kann alles verteilen auf Servern 
 - Wenn ich für Handy baue kann ich einfach eine neue View bauen und brauche das Backend nicht neu machen
+
+## API
+- Macht auch CRUD
+  - C = POST
+  - R = GET
+  - U = PUT/PATCH (PUt = ich möchte einen ganzen datensatz aktualisieren, PATCH ich möchte nur einen Teil)
+  - D = DELETE
