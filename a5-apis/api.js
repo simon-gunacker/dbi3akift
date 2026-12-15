@@ -13,7 +13,11 @@ app.get('/', (req, res) => {
   res.send("Hallo Welt");
 }) 
 
-app.post('/persons/:first/:last/', (req, res) => {
+app.post('/persons', (req, res) => {
+  res.send("Hallo Welt");
+}) 
+
+app.put('/persons/:id', (req, res) => {
   res.send("Hallo Welt");
 }) 
 
