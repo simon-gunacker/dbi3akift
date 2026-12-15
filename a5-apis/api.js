@@ -13,6 +13,10 @@ app.get('/', (req, res) => {
   res.send("Hallo Welt");
 }) 
 
+app.get('/persons', (req, res) => {
+  Person.findAll();
+}) 
+
 app.post('/persons', (req, res) => {
   res.send("Hallo Welt");
 }) 
