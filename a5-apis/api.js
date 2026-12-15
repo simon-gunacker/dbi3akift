@@ -8,4 +8,7 @@ app.listen(3000, '127.0.0.1', error => {
   process.exitCode = 1;
 })
 
-app.get('/') 
+// Die Callback Function muss wissen was sie bruacht und was sie ausgibt, wenn ich es schreibe
+app.get('/', (req, res) => {
+  res.send("Hallo Welt");
+}) 
