@@ -40,6 +40,8 @@ app.put('/persons/:id', async (req, res) => {
   res.json(person);
 }) 
 
-app.delete('/persons/:id', (req, res) => {
-  res.send("Hallo Welt");
-}) 
+app.delete('/persons/:id', async (req, res) => {
+  await Person.destroy({ where: {
+    id: req.params.id } });
+  res.json({ ok: true });
+});
