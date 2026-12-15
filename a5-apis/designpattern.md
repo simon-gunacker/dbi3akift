@@ -30,3 +30,4 @@ Im Model liegt =>
 - Ist nur eine while die auf req, resp lauscht
 - socket: Hat immer eine IP und Port
 - ? = QueryParams um Parameter mit zugeben
+- : Heißt das es Variable ist (Niemals in die URL schreiben, er schickt das im req body mit)
