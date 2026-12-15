@@ -3,13 +3,19 @@ const { Person } = require('./orm')
 
 const app = express()
 
-app.use(express.json)
+app.use(express.json())
 
-app.listen(3000, '127.0.0.1', error => {
+const server = app.listen(3000, '127.0.0.1');
+
+server.on('error', err => {
   // Der erste Error ist der Funktions name
-  console.error(error);
-  process.exitCode = 1;
-})
+  console.error(err);
+  process.exit(1);
+});
+
+server.on('listening', () => {
+  console.log('Server läuft auf http://127.0.0.1:3000');
+});
 
 // Die Callback Function muss wissen was sie bruacht und was sie ausgibt, wenn ich es schreibe
 app.get('/', (req, res) => {
