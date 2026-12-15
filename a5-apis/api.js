@@ -12,3 +12,11 @@ app.listen(3000, '127.0.0.1', error => {
 app.get('/', (req, res) => {
   res.send("Hallo Welt");
 }) 
+
+app.post('/persons/:first/:last/', (req, res) => {
+  res.send("Hallo Welt");
+}) 
+
+app.delete('/persons/:id', (req, res) => {
+  res.send("Hallo Welt");
+}) 
