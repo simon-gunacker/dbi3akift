@@ -28,3 +28,4 @@ Im Model liegt =>
 
 ## Webserver
 - Ist nur eine while die auf req, resp lauscht
+- socket: Hat immer eine IP und Port
