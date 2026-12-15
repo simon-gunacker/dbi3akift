@@ -27,8 +27,8 @@ app.get('/persons', async (req, res) => {
   res.json(await Person.findAll());
 }) 
 
-app.post('/persons', (req, res) => {
-  res.send("Hallo Welt");
+app.post('/persons', async (req, res) => {
+  await res.send("Hallo Welt");
 }) 
 
 app.put('/persons/:id', (req, res) => {
