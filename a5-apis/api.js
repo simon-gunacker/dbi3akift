@@ -3,8 +3,6 @@ const { Person } = require('./orm')
 
 const app = express()
 
-const convert = () {}
-
 app.use(express.json)
 
 app.listen(3000, '127.0.0.1', error => {
@@ -18,7 +16,7 @@ app.get('/', (req, res) => {
   res.send("Hallo Welt");
 }) 
 
-app.get('/persons', validate, convert,  async (req, res) => {
+app.get('/persons', async (req, res) => {
   // convert request to json
   res.json(await Person.findAll());
 }) 
