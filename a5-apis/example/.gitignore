@@ -1,0 +1,3 @@
+**/*.exe
+**/*.sqlite
+node_modules
