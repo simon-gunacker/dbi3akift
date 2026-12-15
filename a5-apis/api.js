@@ -28,8 +28,9 @@ app.get('/persons', async (req, res) => {
 }) 
 
 app.post('/persons', async (req, res) => {
-  await res.send("Hallo Welt");
-}) 
+  const person = await Person.create(req.body);
+  res.json(person);
+});
 
 app.put('/persons/:id', (req, res) => {
   res.send("Hallo Welt");
