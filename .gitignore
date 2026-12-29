@@ -7,3 +7,12 @@
 # Python-Cache
 __pycache__/
 *.py[cod]
+
+# README-Dateien trotz *.md versionieren
+!README.md
+
+# Node-Abhängigkeiten
+node_modules/
+
+# SQLite-Datenbanken
+*.sqlite
